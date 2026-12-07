@@ -93,4 +93,37 @@ All 13 steps pass.
 
 ## Screenshots
 
+### 1. Home page
+Student info, completed courses and the 4 rules.
 
+![Home page](screenshots/01_home.png)
+
+### 2. Offered courses
+All 11 courses with seats; full courses show FULL.
+
+![Offered courses](screenshots/02_courses.png)
+
+### 3. Course detail
+One course in full with its eligibility.
+
+![Course detail](screenshots/03_detail.png)
+
+### 4. Register: success
+CSC 2106 registered successfully; seats 39 / 40; total credits 3 / 17.
+
+![Register success](screenshots/04_register_success.png)
+
+### 5. Register: prerequisite error
+Cannot take CSC 2211 because CSC 2106 is not completed.
+
+![Prerequisite error](screenshots/05_prereq_error.png)
+
+### 6. Register: duplicate error
+BAE 2101 is already taken.
+
+![Duplicate error](screenshots/06_duplicate_error.png)
+
+### 7. Drop a course
+PHY 1101 dropped; its seat is returned and total credits go down.
+
+![Drop course](screenshots/07_drop.png)
