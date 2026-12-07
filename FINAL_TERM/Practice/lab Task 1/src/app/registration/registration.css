@@ -1,0 +1,165 @@
+/* Registration pages – bold "box" style */
+
+.reg-page {
+  font-family: Verdana, sans-serif;
+  background: #fff8e7;
+  min-height: 100vh;
+  color: #111;
+}
+
+/* Nav bar */
+.navbar {
+  background: #ffd23f;
+  padding: 14px 20px;
+  border-bottom: 3px solid #111;
+}
+.navbar a,
+.navbar .brand {
+  color: #111;
+  margin-right: 12px;
+  text-decoration: none;
+  font-weight: bold;
+}
+.navbar .brand {
+  margin-right: 30px;
+  font-size: 18px;
+}
+.navbar a {
+  border: 2px solid #111;
+  background: white;
+  padding: 4px 10px;
+}
+.navbar a:hover {
+  background: #111;
+  color: #ffd23f;
+}
+
+.container {
+  padding: 25px 40px;
+}
+
+h1 {
+  font-size: 26px;
+  text-transform: uppercase;
+  margin-bottom: 15px;
+}
+h2 {
+  font-size: 18px;
+  margin-bottom: 8px;
+}
+
+/* Box with a hard shadow */
+.card {
+  background: white;
+  border: 3px solid #111;
+  box-shadow: 6px 6px 0 #111;
+  padding: 15px;
+  margin-bottom: 25px;
+}
+.rules {
+  padding-left: 20px;
+  list-style: decimal;
+}
+
+/* Table */
+.course-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  border: 3px solid #111;
+  box-shadow: 6px 6px 0 #111;
+}
+.course-table th,
+.course-table td {
+  padding: 8px;
+  text-align: left;
+  border: 2px solid #111;
+}
+.course-table th {
+  background: #a0e7e5;
+  text-transform: uppercase;
+  font-size: 13px;
+}
+.course-table tr:hover td {
+  background: #fff3c4;
+}
+
+/* Link and buttons */
+.link {
+  color: #111;
+  font-weight: bold;
+  background: #a0e7e5;
+  padding: 2px 4px;
+}
+.btn {
+  background: #ff6b6b;
+  color: #111;
+  font-weight: bold;
+  border: 2px solid #111;
+  box-shadow: 3px 3px 0 #111;
+  padding: 6px 14px;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+}
+.btn:active {
+  box-shadow: none;
+  transform: translate(3px, 3px);
+}
+.btn-drop {
+  background: white;
+}
+
+/* Colors */
+.full,
+.not-eligible {
+  color: white;
+  background: #e63946;
+  padding: 2px 6px;
+  font-weight: bold;
+}
+.seats-left,
+.eligible {
+  color: #111;
+  background: #b8f2b4;
+  padding: 2px 6px;
+}
+
+/* Message */
+.message {
+  padding: 12px;
+  margin-bottom: 25px;
+  border: 3px solid #111;
+  box-shadow: 6px 6px 0 #111;
+  font-weight: bold;
+}
+.message.success {
+  background: #b8f2b4;
+}
+.message.error {
+  background: #ffb3b3;
+}
+
+/* Registered list */
+.registered-list {
+  list-style: none;
+  padding: 0;
+}
+.registered-list li {
+  margin-bottom: 10px;
+}
+.registered-list .btn {
+  margin-left: 10px;
+}
+.empty {
+  font-style: italic;
+  color: #555;
+}
+.total {
+  display: inline-block;
+  font-weight: bold;
+  margin-top: 10px;
+  background: #ffd23f;
+  border: 2px solid #111;
+  padding: 4px 10px;
+}
