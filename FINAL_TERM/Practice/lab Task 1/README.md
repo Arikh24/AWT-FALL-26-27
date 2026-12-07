@@ -1,52 +1,96 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# AWT Lab Task 1 – AIUB Course Registration System
 
-## Getting Started
+A 4-page course registration system built with **Next.js (App Router)**, **React** and **TypeScript**, inside the given Next theme template. Styling uses a plain CSS file (no Tailwind).
 
-First, run the development server:
+A student can take a course only if:
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+1. they have not already taken it,
+2. they passed its prerequisite,
+3. the course has a free seat (max **40** students),
+4. their total credits stay at **17** or less.
+
+## Pages
+
+| # | Page | URL | Type | What it shows |
+|---|------|-----|------|---------------|
+| 1 | Home | `/registration` | Server | Student name, ID, completed courses, the 4 rules, Start button |
+| 2 | Offered courses | `/registration/courses` | Server | All 11 courses with code, name, credits, prerequisite, seats, FULL / seats left |
+| 3 | Course detail | `/registration/courses/[code]` | Server | One course + Eligible / Not eligible; unknown code shows 404 |
+| 4 | Register | `/registration/register` | Client | Take / Drop buttons, the 4 checks, message area, registered panel with total credits |
+
+## Folder structure
+
+```
+src/app/registration/
+├── data.ts                  student, initialCourses, MAX_CREDITS, MAX_SEATS
+├── layout.tsx               nav bar with <Link> to all 4 pages
+├── registration.css         plain CSS for all pages
+├── page.tsx                 1. Home
+├── courses/
+│   ├── page.tsx             2. Offered courses
+│   └── [code]/page.tsx      3. Course detail
+├── register/
+│   └── page.tsx             4. Register ("use client")
+└── components/
+    ├── CourseRow.tsx        one course row with a Take button
+    └── RegisteredList.tsx   registered courses, Drop buttons, total credits
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## How the rules are checked
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+When **Take** is clicked, `handleTake` in `register/page.tsx` checks the rules in this order and stops at the first failure:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| # | Rule | Check | Error message |
+|---|------|-------|---------------|
+| 1 | No duplicate | `registered.some(c => c.code === code)` | You have already taken `<course>`. |
+| 2 | Prerequisite | `course.prereq.every(p => student.completed.includes(p))` | Cannot take `<course>`. Prerequisite not completed: `<prereq>`. |
+| 3 | Seat limit | `course.enrolled >= MAX_SEATS` | `<course>` is FULL (40/40). |
+| 4 | Credit limit | `totalCredits + course.credits > MAX_CREDITS` | Cannot take `<course>`. Credit limit is 17 (you have `<x>` cr). |
 
-## Learn More
+If all pass, the course is added, its `enrolled` goes up by 1, total credits update, and a green success message is shown. **Drop** removes the course, gives the seat back (`enrolled - 1`) and lowers total credits.
 
-To learn more about Next.js, take a look at the following resources:
+## React concepts used
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- **Server vs Client Components:** only the Register page has `"use client"`.
+- **useState:** `courses` (live seats), `registered`, `message`.
+- **Components + props:** `CourseRow` and `RegisteredList` with TypeScript prop types.
+- **Events:** `onClick` on Take and Drop.
+- **List rendering:** `.map()` with the course code as `key`.
+- **Conditional rendering:** FULL label, None for no prerequisite, green/red message, empty-list text.
+- **Immutable updates:** `...spread`, `.map()`, `.filter()`; never `.push()` on state.
+- **Dynamic route:** `[code]` with `await params` and `notFound()`.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## How to run
 
-## Deploy on Vercel
+```bash
+npm install
+npm run dev
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Then open [http://localhost:3000/registration](http://localhost:3000/registration).
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+> Note: `npm run build` fails because of the template's own `src/components/login-form.tsx` (it imports a file not included in the template). `npm run dev` works.
 
-## Docker deployment
+## Test cases
 
-The frontend runs as a production Next.js standalone container on port `3000`. It joins the shared `aiub-infrastructure` Docker network and reaches the backend using `http://api:5001`.
+| Step | Action | Expected result |
+|------|--------|-----------------|
+| 1 | Open `/registration` | Home page with nav bar, student info and 4 rules |
+| 2 | Click Courses | All 11 courses; CSC 1205 and CSC 4182 show FULL |
+| 3 | Click CSC 2211 | Not eligible: missing CSC 2106 |
+| 4 | Open `/registration/courses/XYZ-9999` | 404 page |
+| 5 | Click Register | All courses with Take buttons; 0 / 17 |
+| 6 | Take CSC 2106 | Success; 39/40; 3 / 17 |
+| 7 | Take CSC 2106 again | Error: already taken |
+| 8 | Take CSC 2211 | Error: prerequisite CSC 2106 not completed |
+| 9 | Take CSC 1205 | Error: CSC 1205 is FULL (40/40) |
+| 10 | Take CSC 2209 | Success; 40/40 FULL; 6 / 17 |
+| 11 | Take MAT 2101, ENG 2101, PHY 1101, BAE 2101 | All succeed; 17 / 17 |
+| 12 | Take CSC 2107 | Error: credit limit is 17 |
+| 13 | Drop PHY 1101, then take CSC 2107 | PHY 1101 back to 12/40; CSC 2107 added; 15 / 17 |
 
-1. Start the backend stack and make sure the shared `aiub-infrastructure` Docker network exists.
-2. Copy `.env.docker.example` to `.env.docker`. Set `NEXT_PUBLIC_API_BASE_URL` to the backend URL visitors can reach in their browser; this value is baked into the frontend image for profile image links. Keep `API_BASE_URL=http://api:5001` for server-to-server calls on Docker. `AUTH_COOKIE_SECURE=false` is needed while users access the app over plain HTTP; switch it to `true` when using HTTPS.
-3. Build and start the frontend:
+All 13 steps pass.
 
-   ```sh
-   docker compose --env-file .env.docker up --build -d
-   ```
+## Screenshots
 
-4. Open `http://<VM-public-IP>:3000`. Allow inbound TCP port `3000` in the Azure network security group and the VM firewall.
 
-Check the container with `docker compose --env-file .env.docker ps` and `docker compose --env-file .env.docker logs -f web`. To stop it, run `docker compose --env-file .env.docker down`.
